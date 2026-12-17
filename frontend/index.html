@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emporium Mind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<script type="importmap">
+{ "imports": { "three": "/static/vendor/three/three.module.js",
+               "three/addons/": "/static/vendor/three/addons/" } }
+</script>
+<script src="/static/vendor/chart.umd.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="urdu" lang="ur">ایمپوریم مائنڈ</span>
+    <div class="brand-text"><strong>Emporium Mind</strong><span>Multi-agent shopping assistant for Emporium Mall, Johar Town, Lahore</span></div>
+  </div>
+  <div class="clock-block">
+    <div id="clock">18:00</div>
+    <div id="dayline">Chaand Raat, <span id="visit-label">no visit yet</span></div>
+  </div>
+  <div class="budget-block">
+    <div class="budget-head"><span>Spent</span><b id="spent">Rs 0</b><span id="budget-of">of Rs 0</span></div>
+    <div class="budget-bar"><i id="budget-fill"></i></div>
+  </div>
+  <div class="status-block">
+    <span class="chip" id="power-chip">Grid power</span>
+    <span class="chip" id="esc-chip">Escalators OK</span>
+    <span class="chip" id="provider-chip">offline</span>
+  </div>
+  <div class="controls">
+    <button id="btn-start" class="primary">Start visit</button>
+    <button id="btn-pause">Pause</button>
+    <label class="speed">Speed <input id="speed" type="range" min="0.5" max="6" step="0.5" value="1.5"></label>
+  </div>
+</header>
+
+<aside id="agents-panel" aria-label="Agents">
+  <h2>Agents</h2>
+  <div id="agent-cards"></div>
+  <h3>Inject a disruption</h3>
+  <div class="inject">
+    <button data-ev='{"type":"load_shedding","escalator":"E1"}'>Load-shedding (E1)</button>
+    <button data-ev='{"type":"flash_sale","shop":"sapphire","pct":25,"duration":30}'>Sapphire 25% sale</button>
+    <button data-ev='{"type":"crowd_surge","zone":"food_court","level":0.97}'>Food-court rush</button>
+    <button data-ev='{"type":"shop_closure","shop":"carrefour","duration":20,"reason":"namaz break"}'>Carrefour namaz break</button>
+    <button data-ev='{"type":"power_restored"}'>Power restored</button>
+  </div>
+</aside>
+
+<section id="workbench" aria-label="Workbench">
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="story" class="active">Story</button>
+    <button role="tab" data-tab="messages">Messages</button>
+    <button role="tab" data-tab="reasoning">Reasoning</button>
+    <button role="tab" data-tab="memory">Memory</button>
+    <button role="tab" data-tab="prompts">Prompts</button>
+    <button role="tab" data-tab="lab">Lab</button>
+  </nav>
+  <div class="tab-body" id="tab-story"><div id="phase-line"></div><ol id="story"></ol></div>
+  <div class="tab-body hidden" id="tab-messages">
+    <div class="legend"><span class="k direct">direct</span><span class="k broadcast">broadcast</span><span class="k request">request</span><span class="k response">response</span><span class="k blackboard">shared state</span></div>
+    <ol id="messages"></ol>
+  </div>
+  <div class="tab-body hidden" id="tab-reasoning"><div id="reasoning"><p class="empty">Start a visit: planner, critic and navigator traces appear here.</p></div></div>
+  <div class="tab-body hidden" id="tab-memory">
+    <h4>Short-term memory</h4><ol id="stm"></ol>
+    <h4>Episodic memory</h4><div id="episodic"></div>
+    <div class="row"><button id="btn-clear-mem" class="ghost">Forget all past visits</button></div>
+  </div>
+  <div class="tab-body hidden" id="tab-prompts"><p class="hint">Every LLM call, with the exact prompt sent and the JSON returned.</p><ol id="prompts"></ol></div>
+  <div class="tab-body hidden" id="tab-lab">
+    <div class="lab-controls">
+      <select id="lab-tech"></select><select id="lab-case"></select>
+      <input id="lab-seed" type="number" value="0" min="0" title="Random seed">
+      <button id="btn-lab" class="primary">Run</button>
+    </div>
+    <div id="lab-out"><p class="empty">Run one technique on one test case and see its full trace scored against the exact optimum.</p></div>
+    <h4>Comparison across all techniques</h4>
+    <div class="row"><button id="btn-eval">Re-run evaluation (8 cases × 5 runs)</button><span id="eval-status"></span></div>
+    <div id="results"></div>
+  </div>
+</section>
+
+<div id="viewbar">
+  <button data-view="overview" class="active">Overview</button>
+  <button data-view="follow">Follow family</button>
+  <span class="sep"></span>
+  <button data-floor="all" class="active">All floors</button>
+  <button data-floor="0">G</button><button data-floor="1">1</button><button data-floor="2">2</button><button data-floor="3">3</button>
+</div>
+<div id="toast"></div>
+<div id="summary" class="hidden"></div>
+
+<script type="module" src="/static/js/main.js"></script>
+</body>
+</html>

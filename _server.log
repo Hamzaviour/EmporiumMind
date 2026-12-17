@@ -1,0 +1,61 @@
+INFO:     Started server process [16184]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52860 - "GET /api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52862 - "GET /static/js/scene.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53921 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53921 - "GET /static/css/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53923 - "GET /static/vendor/chart.umd.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53925 - "GET /static/js/main.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53923 - "GET /static/js/scene.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53923 - "GET /static/vendor/three/three.module.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53921 - "GET /static/vendor/three/addons/CSS2DRenderer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53925 - "GET /static/vendor/three/addons/OrbitControls.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53923 - "GET /api/mall HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53923 - "GET /api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53925 - "GET /static/assets/avatars/concierge.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53921 - "GET /static/assets/avatars/planner.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54194 - "GET /static/assets/avatars/navigator.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54196 - "GET /static/assets/avatars/critic.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53923 - "GET /static/assets/avatars/ops.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54198 - "GET /static/assets/avatars/shopper.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53923 - "GET /api/memory HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54200 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54198 - "GET /api/results?provider=offline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54198 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53923 - "GET /static/assets/avatars/concierge.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54196 - "GET /static/assets/avatars/planner.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54194 - "GET /static/assets/avatars/navigator.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53925 - "GET /static/assets/avatars/ops.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53921 - "GET /static/assets/avatars/critic.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54198 - "GET /static/assets/avatars/shopper.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62361 - "GET / HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     127.0.0.1:62361 - "GET /static/css/style.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62365 - "GET /static/js/main.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62363 - "GET /static/vendor/chart.umd.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62363 - "GET /static/js/scene.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62365 - "GET /static/vendor/three/addons/OrbitControls.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62363 - "GET /static/vendor/three/three.module.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62361 - "GET /static/vendor/three/addons/CSS2DRenderer.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:62361 - "GET /api/mall HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62361 - "GET /api/config HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62363 - "GET /static/assets/avatars/concierge.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62365 - "GET /static/assets/avatars/planner.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62369 - "GET /static/assets/avatars/navigator.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62361 - "GET /static/assets/avatars/shopper.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62370 - "GET /static/assets/avatars/critic.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62371 - "GET /static/assets/avatars/ops.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62373 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62371 - "GET /api/results?provider=offline HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62370 - "GET /api/memory HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62361 - "GET /static/assets/avatars/concierge.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62363 - "GET /static/assets/avatars/navigator.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62369 - "GET /static/assets/avatars/planner.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62365 - "GET /static/assets/avatars/critic.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62371 - "GET /static/assets/avatars/shopper.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62370 - "GET /static/assets/avatars/ops.png HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60121 - "GET /api/memory HTTP/1.1" 200 OK

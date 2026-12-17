@@ -1,0 +1,15 @@
+<!doctype html><html><head><style>body{margin:0;background:#2a2d55}</style>
+<script type="importmap">{ "imports": { "three": "/static/vendor/three/three.module.js", "three/addons/": "/static/vendor/three/addons/" } }</script></head><body>
+<script type="module">
+import * as THREE from "three";
+import { PEOPLE, buildAvatar, animateAvatar } from "/static/js/avatars.js";
+const r=new THREE.WebGLRenderer({antialias:true}); r.setSize(innerWidth,innerHeight); r.outputColorSpace=THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.background=new THREE.Color("#e9e4da");
+s.add(new THREE.HemisphereLight("#fff","#888",1.8)); const d=new THREE.DirectionalLight("#fff",2); d.position.set(2,4,5); s.add(d);
+const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.1,100);
+const ids=location.hash? location.hash.slice(1).split(","):["hamza","abdullah","rida","rameen","zeeshan"];
+const close=ids.length==1; const q=location.search.includes("full"); cam.position.set(0,close?1.65:(q?1.0:1.5), close?1.1:(q?5.5:3.4)); cam.lookAt(0,close?1.6:(q?1.0:1.38),0);
+const rigs=ids.map((id,i)=>{const g=buildAvatar(PEOPLE[id]); g.root.position.x=(i-(ids.length-1)/2)*1.0; s.add(g.root); return g;});
+if(location.search.includes("walk")) rigs.forEach(g=>g.speed=1.4);
+let t=0; function f(){t+=.016; rigs.forEach(g=>animateAvatar(g,.016,t)); r.render(s,cam); requestAnimationFrame(f);} f();
+</script></body></html>

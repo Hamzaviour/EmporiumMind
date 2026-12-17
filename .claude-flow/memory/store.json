@@ -1,0 +1,239 @@
+{
+  "entries": {
+    "cmd-1797515462460": {
+      "key": "cmd-1797515462460",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T13:51:02.460Z",
+      "lastAccessed": "2026-12-17T13:51:02.460Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T13:51:02.460Z"
+    },
+    "cmd-1797515558891": {
+      "key": "cmd-1797515558891",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T13:52:38.891Z",
+      "lastAccessed": "2026-12-17T13:52:38.891Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T13:52:38.891Z"
+    },
+    "cmd-1797516172524": {
+      "key": "cmd-1797516172524",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:02:52.524Z",
+      "lastAccessed": "2026-12-17T14:02:52.524Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:02:52.524Z"
+    },
+    "cmd-1797517209504": {
+      "key": "cmd-1797517209504",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:20:09.504Z",
+      "lastAccessed": "2026-12-17T14:20:09.504Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:20:09.504Z"
+    },
+    "cmd-1797517476258": {
+      "key": "cmd-1797517476258",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:24:36.258Z",
+      "lastAccessed": "2026-12-17T14:24:36.258Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:24:36.258Z"
+    },
+    "cmd-1797518158481": {
+      "key": "cmd-1797518158481",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:35:58.481Z",
+      "lastAccessed": "2026-12-17T14:35:58.481Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:35:58.481Z"
+    },
+    "cmd-1797518209503": {
+      "key": "cmd-1797518209503",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:36:49.503Z",
+      "lastAccessed": "2026-12-17T14:36:49.503Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:36:49.503Z"
+    },
+    "cmd-1797518289199": {
+      "key": "cmd-1797518289199",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:38:09.199Z",
+      "lastAccessed": "2026-12-17T14:38:09.199Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:38:09.199Z"
+    },
+    "cmd-1797518343370": {
+      "key": "cmd-1797518343370",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:39:03.370Z",
+      "lastAccessed": "2026-12-17T14:39:03.370Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:39:03.370Z"
+    },
+    "cmd-1797518401852": {
+      "key": "cmd-1797518401852",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:40:01.852Z",
+      "lastAccessed": "2026-12-17T14:40:01.852Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:40:01.852Z"
+    },
+    "cmd-1797518468048": {
+      "key": "cmd-1797518468048",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:41:08.048Z",
+      "lastAccessed": "2026-12-17T14:41:08.048Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:41:08.048Z"
+    },
+    "cmd-1797518893668": {
+      "key": "cmd-1797518893668",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:48:13.668Z",
+      "lastAccessed": "2026-12-17T14:48:13.668Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:48:13.668Z"
+    },
+    "cmd-1797518968355": {
+      "key": "cmd-1797518968355",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:49:28.355Z",
+      "lastAccessed": "2026-12-17T14:49:28.355Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:49:28.355Z"
+    },
+    "cmd-1797519019309": {
+      "key": "cmd-1797519019309",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:50:19.309Z",
+      "lastAccessed": "2026-12-17T14:50:19.309Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:50:19.309Z"
+    },
+    "cmd-1797519080528": {
+      "key": "cmd-1797519080528",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:51:20.528Z",
+      "lastAccessed": "2026-12-17T14:51:20.528Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:51:20.528Z"
+    },
+    "cmd-1797519183487": {
+      "key": "cmd-1797519183487",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:53:03.487Z",
+      "lastAccessed": "2026-12-17T14:53:03.487Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:53:03.487Z"
+    },
+    "cmd-1797519218007": {
+      "key": "cmd-1797519218007",
+      "value": "{\"command\":\"import mediapipe\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T14:53:38.007Z",
+      "lastAccessed": "2026-12-17T14:53:38.007Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T14:53:38.007Z"
+    },
+    "cmd-1797519843374": {
+      "key": "cmd-1797519843374",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T15:04:03.374Z",
+      "lastAccessed": "2026-12-17T15:04:03.374Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T15:04:03.374Z"
+    },
+    "cmd-1797522373607": {
+      "key": "cmd-1797522373607",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T15:46:13.607Z",
+      "lastAccessed": "2026-12-17T15:46:13.607Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T15:46:13.607Z"
+    },
+    "cmd-1797522443116": {
+      "key": "cmd-1797522443116",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T15:47:23.116Z",
+      "lastAccessed": "2026-12-17T15:47:23.116Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T15:47:23.116Z"
+    },
+    "cmd-1797522488368": {
+      "key": "cmd-1797522488368",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T15:48:08.368Z",
+      "lastAccessed": "2026-12-17T15:48:08.368Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T15:48:08.368Z"
+    },
+    "cmd-1797522731578": {
+      "key": "cmd-1797522731578",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T15:52:11.578Z",
+      "lastAccessed": "2026-12-17T15:52:11.578Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T15:52:11.578Z"
+    },
+    "cmd-1797523387388": {
+      "key": "cmd-1797523387388",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T16:03:07.388Z",
+      "lastAccessed": "2026-12-17T16:03:07.388Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T16:03:07.388Z"
+    },
+    "cmd-1797523434844": {
+      "key": "cmd-1797523434844",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T16:03:54.844Z",
+      "lastAccessed": "2026-12-17T16:03:54.844Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T16:03:54.844Z"
+    },
+    "cmd-1797523484764": {
+      "key": "cmd-1797523484764",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T16:04:44.764Z",
+      "lastAccessed": "2026-12-17T16:04:44.764Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T16:04:44.764Z"
+    },
+    "cmd-1797523528223": {
+      "key": "cmd-1797523528223",
+      "value": "{\"command\":\"cd\",\"exitCode\":0,\"success\":true}",
+      "namespace": "commands",
+      "storedAt": "2026-12-17T16:05:28.223Z",
+      "lastAccessed": "2026-12-17T16:05:28.223Z",
+      "accessCount": 0,
+      "expiresAt": "2027-01-16T16:05:28.223Z"
+    }
+  },
+  "version": "3.0.0"
+}

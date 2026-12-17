@@ -1,0 +1,17 @@
+<!doctype html><html><head><style>body{margin:0;background:#ddd}</style>
+<script type="importmap">{ "imports": { "three": "/static/vendor/three/three.module.js", "three/addons/": "/static/vendor/three/addons/" } }</script></head><body>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+const r=new THREE.WebGLRenderer({antialias:true}); r.setSize(innerWidth,innerHeight); addEventListener("resize",()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}); r.outputColorSpace=THREE.SRGBColorSpace; document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.background=new THREE.Color("#e9e4da");
+s.add(new THREE.HemisphereLight("#fff","#999",2.2)); const d=new THREE.DirectionalLight("#fff",1.5); d.position.set(2,4,5); s.add(d);
+const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,.01,100);
+const ids=location.hash.slice(1).split(","); const yaw=+(new URLSearchParams(location.search).get("yaw")||0);
+const DIR=new URLSearchParams(location.search).get("dir")||"models_raw"; const L=new GLTFLoader(); let i=0; window.info=[];
+for(const id of ids){ const k=i++; L.load(`/static/assets/${DIR}/${id}.glb`, g=>{ const o=g.scene; o.traverse(m=>{ if(m.isMesh){ m.material.metalness=0; m.material.roughness=0.85; }}); const b=new THREE.Box3().setFromObject(o); const sz=b.getSize(new THREE.Vector3());
+  const sc=1.7/sz.y; o.scale.setScalar(sc); const b2=new THREE.Box3().setFromObject(o); o.position.y-=b2.min.y; o.position.x+=(k-(ids.length-1)/2)*1.1-(b2.min.x+b2.max.x)/2; o.position.z-=(b2.min.z+b2.max.z)/2; o.rotation.y=yaw; s.add(o);
+  window.info.push({id, size:sz.toArray().map(v=>+v.toFixed(3)), anims:g.animations.length}); }); }
+cam.position.set(0,1.0,1.9+ids.length*1.1); cam.lookAt(0,0.9,0);
+function f(){ r.render(s,cam); requestAnimationFrame(f);} f();
+</script></body></html>

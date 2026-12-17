@@ -1,0 +1,635 @@
+[
+ {
+  "id": 1,
+  "saved_at": "2026-12-17 19:49",
+  "visit": 1,
+  "request": {
+   "needs": [
+    "gift",
+    "women_outfit",
+    "men_kurta",
+    "shoes",
+    "dinner",
+    "movie"
+   ],
+   "budget": 60000,
+   "party_size": 5,
+   "like_tags": [],
+   "avoid_tags": [],
+   "fav_brands": [],
+   "avoid_crowds": true,
+   "utterance": "Assalam o Alaikum! Chaand raat hai - hum 5 log hain, budget 60 hazar. Ammi ke liye tohfa, wife ke liye Eid ka joda, mere liye kurta aur joote, phir khana aur 9:30 wali film."
+  },
+  "preferences": {
+   "like_tags": [],
+   "avoid_crowds": true
+  },
+  "incidents": [
+   {
+    "time": "18:05",
+    "type": "flash_sale",
+    "shop": "khaadi",
+    "pct": 30,
+    "duration": 40,
+    "text": "Flash sale: Khaadi 30% off for 40 minutes!"
+   },
+   {
+    "time": "18:33",
+    "type": "load_shedding",
+    "escalator": "E1",
+    "text": "Load-shedding! Grid power lost - mall on solar back-up. Escalator E1 stopped, glass-lift queue ~4 min."
+   },
+   {
+    "time": "18:46",
+    "type": "stock_out",
+    "item": "bk_quran",
+    "text": "Illuminated Quran Gift Edition sold out."
+   },
+   {
+    "time": "19:24",
+    "type": "crowd_surge",
+    "zone": "food_court",
+    "level": 0.95,
+    "text": "Crowd surge at food court (level 0.95)."
+   },
+   {
+    "time": "20:19",
+    "type": "power_restored",
+    "text": "WAPDA power restored - all escalators running."
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Quick input-output draft plan was rejected by the Critic (Total Rs 66,750 exceeds budget Rs 60,000 by Rs 6,750). Plan deliberately with Tree of Thoughts from the start.",
+    "rule": "planner_skip_io"
+   },
+   {
+    "text": "Escalator E1 stopped during load-shedding on chaand raat; it cost a re-route. Avoid E1 in the evening peak.",
+    "rule": "avoid_E1"
+   },
+   {
+    "text": "Food court was packed around dinner time; family wanted a quieter place. Prefer low-queue outlets and avoid crowds.",
+    "rule": "avoid_crowds"
+   },
+   {
+    "text": "Khaadi ran a flash sale early in the evening - visit it first.",
+    "rule": "visit_first_khaadi"
+   },
+   {
+    "text": "Items sold out mid-visit (Illuminated Quran Gift Edition); verify stock before walking.",
+    "rule": "verify_stock"
+   }
+  ],
+  "summary": {
+   "visit": 1,
+   "stop_reason": "mission_complete",
+   "iterations": 9,
+   "finish_time": "21:20",
+   "spent": 59360,
+   "budget": 60000,
+   "satisfaction": 51.2,
+   "purchased": {
+    "men_kurta": "J. Wash & Wear Premium Suit",
+    "shoes": "J. Peshawari Chappal",
+    "women_outfit": "Khaadi Embroidered Lawn 3-Piece",
+    "gift": "Classic Ladies Wrist Watch",
+    "dinner": "Bundu Khan BBQ Platter (per person)",
+    "movie": "Universal Cinemas Standard Seat (per person)"
+   },
+   "replans": 3,
+   "adaptations": [
+    "Planner strategy io -> tot after Critic feedback",
+    "Reflection revision: Men's kurta -> J. Wash & Wear Premium Suit",
+    "Khaadi flash sale (30% off): Women's Eid outfit: Sapphire Chiffon Eid Collection -> Khaadi Embroidered Lawn 3-Piece",
+    "gift: Illuminated Quran Gift Edition sold out -> Classic Ladies Wrist Watch",
+    "food-court crowd surge: Dinner: Johnny & Jugnu Wehshi Burger (per person) -> Bundu Khan BBQ Platter (per person)"
+   ],
+   "messages": {
+    "direct": 7,
+    "broadcast": 9,
+    "request": 20,
+    "response": 20
+   },
+   "llm": {
+    "calls": 69,
+    "prompt_tokens": 54765,
+    "completion_tokens": 4551,
+    "tokens": 59316,
+    "latency_s": 106.057
+   },
+   "wall_s": 0.7,
+   "first_planner": "io",
+   "avoided": []
+  }
+ },
+ {
+  "id": 2,
+  "saved_at": "2026-12-17 19:49",
+  "visit": 2,
+  "request": {
+   "needs": [
+    "gift",
+    "women_outfit",
+    "men_kurta",
+    "shoes",
+    "dinner",
+    "movie"
+   ],
+   "budget": 60000,
+   "party_size": 5,
+   "like_tags": [
+    "pastel",
+    "embroidered"
+   ],
+   "avoid_tags": [],
+   "fav_brands": [],
+   "avoid_crowds": true,
+   "utterance": "Assalam o Alaikum! Chaand raat hai - hum 5 log hain, budget 60 hazar. Ammi ke liye tohfa, wife ke liye Eid ka joda, mere liye kurta aur joote, phir khana aur 9:30 wali film."
+  },
+  "preferences": {
+   "like_tags": [
+    "embroidered",
+    "pastel"
+   ],
+   "avoid_crowds": true
+  },
+  "incidents": [
+   {
+    "time": "18:06",
+    "type": "flash_sale",
+    "shop": "khaadi",
+    "pct": 30,
+    "duration": 40,
+    "text": "Flash sale: Khaadi 30% off for 40 minutes!"
+   },
+   {
+    "time": "18:34",
+    "type": "load_shedding",
+    "escalator": "E2",
+    "text": "Load-shedding! Grid power lost - mall on solar back-up. Escalator E2 stopped, glass-lift queue ~4 min."
+   },
+   {
+    "time": "18:49",
+    "type": "stock_out",
+    "item": "kh_lawn3",
+    "text": "Khaadi Embroidered Lawn 3-Piece sold out."
+   },
+   {
+    "time": "19:25",
+    "type": "crowd_surge",
+    "zone": "food_court",
+    "level": 0.95,
+    "text": "Crowd surge at food court (level 0.95)."
+   },
+   {
+    "time": "20:19",
+    "type": "power_restored",
+    "text": "WAPDA power restored - all escalators running."
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Escalator E2 stopped during load-shedding on chaand raat; it cost a re-route. Avoid E2 in the evening peak.",
+    "rule": "avoid_E2"
+   },
+   {
+    "text": "Food court was packed around dinner time; family wanted a quieter place. Prefer low-queue outlets and avoid crowds.",
+    "rule": "avoid_crowds"
+   },
+   {
+    "text": "Family feedback: prefers pastel, embroidered outfits; dislikes bright colours",
+    "rule": "pref_feedback"
+   },
+   {
+    "text": "Khaadi ran a flash sale early in the evening - visit it first.",
+    "rule": "visit_first_khaadi"
+   },
+   {
+    "text": "Items sold out mid-visit (Khaadi Embroidered Lawn 3-Piece); verify stock before walking.",
+    "rule": "verify_stock"
+   }
+  ],
+  "summary": {
+   "visit": 2,
+   "stop_reason": "mission_complete",
+   "iterations": 9,
+   "finish_time": "21:20",
+   "spent": 57550,
+   "budget": 60000,
+   "satisfaction": 54.0,
+   "purchased": {
+    "gift": "J. Janan Attar Gift Box",
+    "men_kurta": "J. Wash & Wear Premium Suit",
+    "shoes": "J. Peshawari Chappal",
+    "women_outfit": "Alkaram Studio Formal 3-Piece",
+    "dinner": "Ranchers Smash Burger (per person)",
+    "movie": "Universal Cinemas Gold Class Recliner (per person)"
+   },
+   "replans": 2,
+   "adaptations": [
+    "Request enriched from memory: avoid crowds",
+    "Reflection revision: Movie tickets -> Universal Cinemas Gold Class Recliner (per person)",
+    "Khaadi flash sale (30% off): Women's Eid outfit: Sapphire Chiffon Eid Collection -> Khaadi Embroidered Lawn 3-Piece",
+    "women_outfit: Khaadi Embroidered Lawn 3-Piece sold out -> Alkaram Studio Formal 3-Piece",
+    "food-court crowd surge: Dinner: Johnny & Jugnu Wehshi Burger (per person) -> Ranchers Smash Burger (per person)"
+   ],
+   "messages": {
+    "direct": 6,
+    "broadcast": 10,
+    "request": 20,
+    "response": 20
+   },
+   "llm": {
+    "calls": 80,
+    "prompt_tokens": 59128,
+    "completion_tokens": 4973,
+    "tokens": 64101,
+    "latency_s": 117.016
+   },
+   "wall_s": 0.7,
+   "first_planner": "tot",
+   "avoided": [
+    "E1"
+   ]
+  }
+ },
+ {
+  "id": 3,
+  "saved_at": "2026-12-17 20:00",
+  "visit": 3,
+  "request": {
+   "needs": [
+    "gift",
+    "women_outfit",
+    "men_kurta",
+    "shoes",
+    "dinner",
+    "movie"
+   ],
+   "budget": 60000,
+   "party_size": 5,
+   "like_tags": [
+    "embroidered",
+    "pastel"
+   ],
+   "avoid_tags": [],
+   "fav_brands": [],
+   "avoid_crowds": true,
+   "utterance": "Assalam o Alaikum! Chaand raat hai - hum 5 log hain, budget 60 hazar. Ammi ke liye tohfa, wife ke liye Eid ka joda, mere liye kurta aur joote, phir khana aur 9:30 wali film."
+  },
+  "preferences": {
+   "like_tags": [
+    "embroidered",
+    "pastel"
+   ],
+   "avoid_crowds": true
+  },
+  "incidents": [
+   {
+    "time": "18:05",
+    "type": "flash_sale",
+    "shop": "khaadi",
+    "pct": 30,
+    "duration": 40,
+    "text": "Flash sale: Khaadi 30% off for 40 minutes!"
+   },
+   {
+    "time": "18:32",
+    "type": "load_shedding",
+    "escalator": "E2",
+    "text": "Load-shedding! Grid power lost - mall on solar back-up. Escalator E2 stopped, glass-lift queue ~4 min."
+   },
+   {
+    "time": "18:47",
+    "type": "stock_out",
+    "item": "sh_shawl",
+    "text": "Sapphire Home Pashmina Shawl sold out."
+   },
+   {
+    "time": "19:20",
+    "type": "crowd_surge",
+    "zone": "food_court",
+    "level": 0.95,
+    "text": "Crowd surge at food court (level 0.95)."
+   },
+   {
+    "time": "20:20",
+    "type": "power_restored",
+    "text": "WAPDA power restored - all escalators running."
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Escalator E2 stopped during load-shedding on chaand raat; it cost a re-route. Avoid E2 in the evening peak.",
+    "rule": "avoid_E2"
+   },
+   {
+    "text": "Food court was packed around dinner time; family wanted a quieter place. Prefer low-queue outlets and avoid crowds.",
+    "rule": "avoid_crowds"
+   },
+   {
+    "text": "Khaadi ran a flash sale early in the evening - visit it first.",
+    "rule": "visit_first_khaadi"
+   },
+   {
+    "text": "Items sold out mid-visit (Sapphire Home Pashmina Shawl); verify stock before walking.",
+    "rule": "verify_stock"
+   }
+  ],
+  "summary": {
+   "visit": 3,
+   "stop_reason": "mission_complete",
+   "iterations": 9,
+   "finish_time": "21:20",
+   "spent": 55750,
+   "budget": 60000,
+   "satisfaction": 58.5,
+   "purchased": {
+    "women_outfit": "Sapphire Chiffon Eid Collection",
+    "shoes": "J. Peshawari Chappal",
+    "men_kurta": "Ideas Man Embroidered Kurta",
+    "gift": "Illuminated Quran Gift Edition",
+    "dinner": "Johnny & Jugnu Wehshi Burger (per person)",
+    "movie": "Universal Cinemas Gold Class Recliner (per person)"
+   },
+   "replans": 2,
+   "adaptations": [
+    "Request enriched from memory: like 'embroidered', like 'pastel', avoid crowds",
+    "Reflection revision: Movie tickets -> Universal Cinemas Gold Class Recliner (per person)",
+    "gift: Sapphire Home Pashmina Shawl sold out -> Illuminated Quran Gift Edition"
+   ],
+   "messages": {
+    "direct": 4,
+    "broadcast": 7,
+    "request": 7,
+    "response": 7
+   },
+   "llm": {
+    "calls": 62,
+    "prompt_tokens": 46454,
+    "completion_tokens": 4179,
+    "tokens": 50633,
+    "latency_s": 94.886
+   },
+   "wall_s": 35.3,
+   "first_planner": "tot",
+   "avoided": [
+    "E1",
+    "E2"
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "saved_at": "2026-12-17 20:09",
+  "visit": 4,
+  "request": {
+   "needs": [
+    "gift",
+    "women_outfit",
+    "men_kurta",
+    "shoes",
+    "dinner",
+    "movie"
+   ],
+   "budget": 60000,
+   "party_size": 5,
+   "like_tags": [
+    "embroidered",
+    "pastel"
+   ],
+   "avoid_tags": [],
+   "fav_brands": [],
+   "avoid_crowds": true,
+   "utterance": "Assalam o Alaikum! Chaand raat hai - hum 5 log hain, budget 60 hazar. Ammi ke liye tohfa, wife ke liye Eid ka joda, mere liye kurta aur joote, phir khana aur 9:30 wali film."
+  },
+  "preferences": {
+   "like_tags": [
+    "embroidered",
+    "pastel"
+   ],
+   "avoid_crowds": true
+  },
+  "incidents": [
+   {
+    "time": "18:09",
+    "type": "flash_sale",
+    "shop": "khaadi",
+    "pct": 30,
+    "duration": 40,
+    "text": "Flash sale: Khaadi 30% off for 40 minutes!"
+   },
+   {
+    "time": "18:31",
+    "type": "load_shedding",
+    "escalator": "E2",
+    "text": "Load-shedding! Grid power lost - mall on solar back-up. Escalator E2 stopped, glass-lift queue ~4 min."
+   },
+   {
+    "time": "18:46",
+    "type": "stock_out",
+    "item": "sh_shawl",
+    "text": "Sapphire Home Pashmina Shawl sold out."
+   },
+   {
+    "time": "19:20",
+    "type": "crowd_surge",
+    "zone": "food_court",
+    "level": 0.95,
+    "text": "Crowd surge at food court (level 0.95)."
+   },
+   {
+    "time": "20:19",
+    "type": "power_restored",
+    "text": "WAPDA power restored - all escalators running."
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Escalator E2 stopped during load-shedding on chaand raat; it cost a re-route. Avoid E2 in the evening peak.",
+    "rule": "avoid_E2"
+   },
+   {
+    "text": "Food court was packed around dinner time; family wanted a quieter place. Prefer low-queue outlets and avoid crowds.",
+    "rule": "avoid_crowds"
+   },
+   {
+    "text": "Khaadi ran a flash sale early in the evening - visit it first.",
+    "rule": "visit_first_khaadi"
+   },
+   {
+    "text": "Items sold out mid-visit (Sapphire Home Pashmina Shawl); verify stock before walking.",
+    "rule": "verify_stock"
+   }
+  ],
+  "summary": {
+   "visit": 4,
+   "stop_reason": "mission_complete",
+   "iterations": 9,
+   "finish_time": "21:20",
+   "spent": 56160,
+   "budget": 60000,
+   "satisfaction": 59.7,
+   "purchased": {
+    "men_kurta": "Ideas Man Embroidered Kurta",
+    "women_outfit": "Khaadi Embroidered Lawn 3-Piece",
+    "gift": "Nishat Linen Embroidered Bed Set",
+    "shoes": "Skechers GOwalk Max",
+    "dinner": "Bundu Khan BBQ Platter (per person)",
+    "movie": "Universal Cinemas Standard Seat (per person)"
+   },
+   "replans": 2,
+   "adaptations": [
+    "Request enriched from memory: like 'embroidered', like 'pastel', avoid crowds",
+    "Reflection revision: Dinner -> Bundu Khan BBQ Platter (per person)",
+    "gift: Sapphire Home Pashmina Shawl sold out -> Nishat Linen Embroidered Bed Set"
+   ],
+   "messages": {
+    "direct": 4,
+    "broadcast": 8,
+    "request": 7,
+    "response": 7
+   },
+   "llm": {
+    "calls": 59,
+    "prompt_tokens": 48344,
+    "completion_tokens": 4117,
+    "tokens": 52461,
+    "latency_s": 94.058
+   },
+   "wall_s": 32.9,
+   "first_planner": "tot",
+   "avoided": [
+    "E1",
+    "E2"
+   ]
+  }
+ },
+ {
+  "id": 5,
+  "saved_at": "2026-12-17 20:10",
+  "visit": 5,
+  "request": {
+   "needs": [
+    "gift",
+    "women_outfit",
+    "men_kurta",
+    "shoes",
+    "dinner",
+    "movie"
+   ],
+   "budget": 60000,
+   "party_size": 5,
+   "like_tags": [
+    "embroidered",
+    "pastel"
+   ],
+   "avoid_tags": [],
+   "fav_brands": [],
+   "avoid_crowds": true,
+   "utterance": "Assalam o Alaikum! Chaand raat hai - hum 5 log hain, budget 60 hazar. Ammi ke liye tohfa, wife ke liye Eid ka joda, mere liye kurta aur joote, phir khana aur 9:30 wali film."
+  },
+  "preferences": {
+   "like_tags": [
+    "embroidered",
+    "pastel"
+   ],
+   "avoid_crowds": true
+  },
+  "incidents": [
+   {
+    "time": "18:08",
+    "type": "flash_sale",
+    "shop": "khaadi",
+    "pct": 30,
+    "duration": 40,
+    "text": "Flash sale: Khaadi 30% off for 40 minutes!"
+   },
+   {
+    "time": "18:35",
+    "type": "load_shedding",
+    "escalator": "E2",
+    "text": "Load-shedding! Grid power lost - mall on solar back-up. Escalator E2 stopped, glass-lift queue ~4 min."
+   },
+   {
+    "time": "18:46",
+    "type": "stock_out",
+    "item": "sh_shawl",
+    "text": "Sapphire Home Pashmina Shawl sold out."
+   },
+   {
+    "time": "19:21",
+    "type": "crowd_surge",
+    "zone": "food_court",
+    "level": 0.95,
+    "text": "Crowd surge at food court (level 0.95)."
+   },
+   {
+    "time": "20:17",
+    "type": "power_restored",
+    "text": "WAPDA power restored - all escalators running."
+   }
+  ],
+  "lessons": [
+   {
+    "text": "Escalator E2 stopped during load-shedding on chaand raat; it cost a re-route. Avoid E2 in the evening peak.",
+    "rule": "avoid_E2"
+   },
+   {
+    "text": "Food court was packed around dinner time; family wanted a quieter place. Prefer low-queue outlets and avoid crowds.",
+    "rule": "avoid_crowds"
+   },
+   {
+    "text": "Khaadi ran a flash sale early in the evening - visit it first.",
+    "rule": "visit_first_khaadi"
+   },
+   {
+    "text": "Items sold out mid-visit (Sapphire Home Pashmina Shawl); verify stock before walking.",
+    "rule": "verify_stock"
+   }
+  ],
+  "summary": {
+   "visit": 5,
+   "stop_reason": "mission_complete",
+   "iterations": 8,
+   "finish_time": "21:20",
+   "spent": 53950,
+   "budget": 60000,
+   "satisfaction": 58.1,
+   "purchased": {
+    "shoes": "Hush Puppies Leather Loafers",
+    "men_kurta": "Ideas Man Embroidered Kurta",
+    "women_outfit": "Sapphire Chiffon Eid Collection",
+    "gift": "Miniso Fragrance & Skincare Gift Set",
+    "dinner": "Johnny & Jugnu Wehshi Burger (per person)",
+    "movie": "Universal Cinemas Standard Seat (per person)"
+   },
+   "replans": 2,
+   "adaptations": [
+    "Request enriched from memory: like 'embroidered', like 'pastel', avoid crowds",
+    "Reflection revision: Gift (e.g. for Ammi) -> Sapphire Home Pashmina Shawl",
+    "Khaadi flash sale (30% off): Women's Eid outfit: Khaadi Embroidered Lawn 3-Piece -> Sapphire Chiffon Eid Collection",
+    "gift: Sapphire Home Pashmina Shawl sold out -> Miniso Fragrance & Skincare Gift Set"
+   ],
+   "messages": {
+    "direct": 4,
+    "broadcast": 8,
+    "request": 7,
+    "response": 7
+   },
+   "llm": {
+    "calls": 61,
+    "prompt_tokens": 48763,
+    "completion_tokens": 4029,
+    "tokens": 52792,
+    "latency_s": 93.617
+   },
+   "wall_s": 36.3,
+   "first_planner": "tot",
+   "avoided": [
+    "E1",
+    "E2"
+   ]
+  }
+ }
+]
