@@ -14,6 +14,7 @@ const SPEAKER = { Family: "shopper", Concierge: "concierge", Planner: "planner",
   Treasurer: "treasurer", "Deal Scout": "dealscout", "Mall Ops": "ops", Operator: "ops" };
 
 const game = new MallGame($("#stage"));
+window.emporium = game;   // handy in the browser console
 let ws, config, mall, shopNames = {}, currentPhase = null;
 let running = false, autopilot = false, lastMove = null, waitingArrival = false;
 
