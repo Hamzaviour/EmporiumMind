@@ -564,9 +564,9 @@ export class MallGame {
         // window display: two mannequins in brand-tinted outfits behind the glass
         const dress = new THREE.MeshStandardMaterial({ color: new THREE.Color(s.color).lerp(new THREE.Color("#ffffff"), 0.25), roughness: 0.8 });
         for (const mx of [-frontW * 0.3, frontW * 0.3]) {
-          const body = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.75, 2.4, 12), dress); body.position.set(mx, 2.0, -1.4);
-          const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 12, 10), this.mats.edge); head.position.set(mx, 3.55, -1.4);
-          const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.1, 16), this.mats.steel); stand.position.set(mx, 0.65, -1.4);
+          const body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.55, 1.9, 12), dress); body.position.set(mx, 1.1, -1.6);
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), this.mats.edge); head.position.set(mx, 2.32, -1.6);
+          const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 16), this.mats.steel); stand.position.set(mx, 0.05, -1.6);
           g.add(body, head, stand);
         }
       }
