@@ -101,9 +101,15 @@ class EpisodicMemory:
             return {"episodes": 0, "lessons": [], "preferences": {}, "incidents": []}
         lessons = [(e["id"], l) for e in self.episodes for l in e.get("lessons", [])]
         idx = TfidfIndex([l["text"] for _, l in lessons])
-        hits = idx.search(query, k=k) if lessons else []
-        top = [lessons[i][1] | {"episode": lessons[i][0], "relevance": round(s, 2)} for i, s in hits]
-        seen = {l["text"] for l in top}
+        hits = idx.search(query, k=len(lessons)) if lessons else []
+        top, seen = [], set()
+        for i, s in hits:                          # most relevant first, skipping lessons repeated across visits
+            if lessons[i][1]["text"] in seen:
+                continue
+            top.append(lessons[i][1] | {"episode": lessons[i][0], "relevance": round(s, 2)})
+            seen.add(lessons[i][1]["text"])
+            if len(top) >= k:
+                break
         for _, l in lessons:                       # always include rule-type lessons (they are actionable)
             if l.get("rule") and l["text"] not in seen:
                 top.append(l | {"relevance": 0.0})

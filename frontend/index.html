@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emporium Mind</title>
+<title>Emporium Mind: Chaand Raat at Emporium Mall</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M40 8a24 24 0 1 0 16 40A20 20 0 1 1 40 8z' fill='%23f0b54a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/css/style.css">
@@ -16,45 +17,75 @@
 <body>
 <div id="stage"></div>
 
-<header id="topbar">
-  <div class="brand">
-    <span class="urdu" lang="ur">ایمپوریم مائنڈ</span>
-    <div class="brand-text"><strong>Emporium Mind</strong><span>Multi-agent shopping assistant for Emporium Mall, Johar Town, Lahore</span></div>
+<!-- ============================================================ HUD -->
+<div id="hud">
+  <div id="hud-tl">
+    <div class="brand"><span class="urdu" lang="ur">ایمپوریم مائنڈ</span><strong>Emporium Mind</strong></div>
+    <div id="objective" class="panel hidden">
+      <div class="obj-head"><span class="obj-label">Objective</span><span id="obj-dist"></span></div>
+      <div id="obj-text">Waiting for the plan</div>
+      <div id="obj-sub"></div>
+      <div id="loop-line"></div>
+    </div>
   </div>
-  <div class="clock-block">
+
+  <div id="hud-tc" class="panel">
     <div id="clock">18:00</div>
-    <div id="dayline">Chaand Raat, <span id="visit-label">no visit yet</span></div>
+    <div id="dayline">Chaand Raat · <span id="visit-label">no visit yet</span></div>
+    <div id="phase-line"></div>
   </div>
-  <div class="budget-block">
+
+  <div id="hud-tr" class="panel">
     <div class="budget-head"><span>Spent</span><b id="spent">Rs 0</b><span id="budget-of">of Rs 0</span></div>
     <div class="budget-bar"><i id="budget-fill"></i></div>
+    <div class="status-block">
+      <span class="chip" id="power-chip">Grid power</span>
+      <span class="chip" id="esc-chip">Escalators OK</span>
+      <span class="chip" id="provider-chip">offline</span>
+    </div>
+    <div class="controls">
+      <button id="btn-start" class="primary">Start visit</button>
+      <button id="btn-pause">Pause</button>
+      <button id="btn-auto" aria-pressed="false" title="Let the Navigator walk the family for you">Autopilot: off</button>
+      <label class="speed" title="Simulation speed">Speed <input id="speed" type="range" min="0.5" max="6" step="0.5" value="1.5"></label>
+    </div>
   </div>
-  <div class="status-block">
-    <span class="chip" id="power-chip">Grid power</span>
-    <span class="chip" id="esc-chip">Escalators OK</span>
-    <span class="chip" id="provider-chip">offline</span>
-  </div>
-  <div class="controls">
-    <button id="btn-start" class="primary">Start visit</button>
-    <button id="btn-pause">Pause</button>
-    <label class="speed">Speed <input id="speed" type="range" min="0.5" max="6" step="0.5" value="1.5"></label>
-  </div>
-</header>
 
-<aside id="agents-panel" aria-label="Agents">
-  <h2>Agents</h2>
-  <div id="agent-cards"></div>
-  <h3>Inject a disruption</h3>
-  <div class="inject">
-    <button data-ev='{"type":"load_shedding","escalator":"E1"}'>Load-shedding (E1)</button>
-    <button data-ev='{"type":"flash_sale","shop":"sapphire","pct":25,"duration":30}'>Sapphire 25% sale</button>
-    <button data-ev='{"type":"crowd_surge","zone":"food_court","level":0.97}'>Food-court rush</button>
-    <button data-ev='{"type":"shop_closure","shop":"carrefour","duration":20,"reason":"namaz break"}'>Carrefour namaz break</button>
-    <button data-ev='{"type":"power_restored"}'>Power restored</button>
-  </div>
-</aside>
+  <div id="roster" aria-label="Agents"></div>
 
-<section id="workbench" aria-label="Workbench">
+  <div id="minimap-wrap" class="panel">
+    <div class="mm-head"><span id="mm-floor">Level 0 (Ground)</span><span class="mm-keys">M hides</span></div>
+    <canvas id="minimap" width="300" height="132"></canvas>
+  </div>
+
+  <div id="dialogue" class="panel hidden" aria-live="polite">
+    <div id="dlg-portrait"></div>
+    <div class="dlg-body">
+      <div id="dlg-name"></div>
+      <div id="dlg-text"></div>
+    </div>
+    <span id="dlg-time"></span>
+  </div>
+
+  <div id="prompt" class="hidden"></div>
+
+  <div id="hud-br">
+    <div id="keys" class="panel">
+      <b>WASD</b> walk · <b>Shift</b> run · <b>drag</b> look · <b>E/Q</b> escalator · <b>0-3</b> lift · <b>V</b> overview · <b>H</b> wave
+    </div>
+    <div class="br-buttons">
+      <button id="btn-view">Overview (V)</button>
+      <button id="btn-drawer" class="primary">Agent notebook (Tab)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ Tab drawer -->
+<section id="drawer" aria-label="Agent notebook" aria-hidden="true">
+  <header class="drawer-head">
+    <h2>Agent notebook</h2>
+    <button id="btn-drawer-close" class="ghost" aria-label="Close">Close (Tab)</button>
+  </header>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="story" class="active">Story</button>
     <button role="tab" data-tab="messages">Messages</button>
@@ -62,8 +93,9 @@
     <button role="tab" data-tab="memory">Memory</button>
     <button role="tab" data-tab="prompts">Prompts</button>
     <button role="tab" data-tab="lab">Lab</button>
+    <button role="tab" data-tab="world">World</button>
   </nav>
-  <div class="tab-body" id="tab-story"><div id="phase-line"></div><ol id="story"></ol></div>
+  <div class="tab-body" id="tab-story"><ol id="story"></ol></div>
   <div class="tab-body hidden" id="tab-messages">
     <div class="legend"><span class="k direct">direct</span><span class="k broadcast">broadcast</span><span class="k request">request</span><span class="k response">response</span><span class="k blackboard">shared state</span></div>
     <ol id="messages"></ol>
@@ -77,8 +109,8 @@
   <div class="tab-body hidden" id="tab-prompts"><p class="hint">Every LLM call, with the exact prompt sent and the JSON returned.</p><ol id="prompts"></ol></div>
   <div class="tab-body hidden" id="tab-lab">
     <div class="lab-controls">
-      <select id="lab-tech"></select><select id="lab-case"></select>
-      <input id="lab-seed" type="number" value="0" min="0" title="Random seed">
+      <select id="lab-tech" aria-label="Technique"></select><select id="lab-case" aria-label="Test case"></select>
+      <input id="lab-seed" type="number" value="0" min="0" title="Random seed" aria-label="Seed">
       <button id="btn-lab" class="primary">Run</button>
     </div>
     <div id="lab-out"><p class="empty">Run one technique on one test case and see its full trace scored against the exact optimum.</p></div>
@@ -86,16 +118,43 @@
     <div class="row"><button id="btn-eval">Re-run evaluation (8 cases × 5 runs)</button><span id="eval-status"></span></div>
     <div id="results"></div>
   </div>
+  <div class="tab-body hidden" id="tab-world">
+    <h4>Inject a disruption</h4>
+    <p class="hint">Mall Ops observes the change, broadcasts an alert, and the other agents adapt their plan and route.</p>
+    <div class="inject">
+      <button data-ev='{"type":"load_shedding","escalator":"E1"}'>Load-shedding (stops E1)</button>
+      <button data-ev='{"type":"flash_sale","shop":"sapphire","pct":25,"duration":30}'>Sapphire 25% flash sale</button>
+      <button data-ev='{"type":"crowd_surge","zone":"food_court","level":0.97}'>Food-court rush</button>
+      <button data-ev='{"type":"shop_closure","shop":"carrefour","duration":20,"reason":"namaz break"}'>Carrefour namaz break</button>
+      <button data-ev='{"type":"power_restored"}'>Power restored</button>
+    </div>
+    <h4>The team</h4>
+    <div id="team"></div>
+  </div>
 </section>
 
-<div id="viewbar">
-  <button data-view="overview" class="active">Overview</button>
-  <button data-view="follow">Follow family</button>
-  <span class="sep"></span>
-  <button data-floor="all" class="active">All floors</button>
-  <button data-floor="0">G</button><button data-floor="1">1</button><button data-floor="2">2</button><button data-floor="3">3</button>
+<!-- ============================================================ start screen -->
+<div id="intro">
+  <div class="card">
+    <div class="urdu big" lang="ur">چاند رات مبارک</div>
+    <h1>Emporium Mind</h1>
+    <p class="lede">It is chaand raat at Emporium Mall, Johar Town, Lahore. You are <b>Hamza</b>, out with a family of five and a budget of
+      Rs 60,000. A team of AI agents plans the shopping, routes you around load-shedding and crowds, and learns from every visit.</p>
+    <div class="intro-grid">
+      <div><h3>You play</h3><p>Walk the family to each shop the Navigator marks. The gold beacon and arrow show the way, and the agents talk to you as you go.</p></div>
+      <div><h3>The agents think</h3><p>Concierge, Planner, Navigator, Critic, Treasurer, Deal Scout and Mall Ops plan, critique and adapt. Press <b>Tab</b> to read their reasoning.</p></div>
+      <div><h3>Controls</h3><p><b>WASD</b> walk, <b>Shift</b> run, drag to look, wheel to zoom, <b>E/Q</b> escalators, <b>0-3</b> glass lift, <b>V</b> overview.</p></div>
+    </div>
+    <div id="load-line" class="hint">Loading the mall and the 3D people...</div>
+    <div class="row center">
+      <button id="btn-play" class="primary big" disabled>Play: I walk the family</button>
+      <button id="btn-watch" disabled>Watch on autopilot</button>
+      <button id="btn-explore" class="ghost" disabled>Just explore</button>
+    </div>
+  </div>
 </div>
-<div id="toast"></div>
+
+<div id="toast" role="status"></div>
 <div id="summary" class="hidden"></div>
 
 <script type="module" src="/static/js/main.js"></script>

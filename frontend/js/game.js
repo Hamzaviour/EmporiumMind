@@ -711,9 +711,11 @@ export class MallGame {
     this.placeCamera(true);
   }
 
-  moveFamily(waypoints) {
+  cancelAuto() { this.auto = null; }
+
+  moveFamily(waypoints, speed = 9) {
     // autopilot: walk the planned route (used when "Autopilot" is on)
-    if (!waypoints || waypoints.length < 2) return;
+    if (!waypoints || waypoints.length < 1) return;
     const pts = [this.player.root.position.clone()];
     let prev = null;
     for (const w of waypoints) {
@@ -734,7 +736,7 @@ export class MallGame {
       pts.push(v); prev = v;
     }
     this.ride = null;
-    this.auto = this.pathAnim(pts, pts.map(() => 9), () => { this.auto = null; });
+    this.auto = this.pathAnim(pts, pts.map(() => speed), () => { this.auto = null; this.onAutoDone && this.onAutoDone(); });
   }
 
   setObjective(target, interactive) {
