@@ -1,0 +1,7 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.5
+numpy>=1.26
+matplotlib>=3.8
+# Optional: only needed to use the live Gemini provider (set GEMINI_API_KEY in .env)
+google-genai>=1.0
