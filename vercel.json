@@ -1,0 +1,6 @@
+{
+  "installCommand": "npm install",
+  "buildCommand": "python3 tools/build_web.py",
+  "outputDirectory": "site",
+  "framework": null
+}

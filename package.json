@@ -1,0 +1,11 @@
+{
+  "name": "emporiummind-web",
+  "private": true,
+  "description": "Browser-only build of Emporium Mind (agents run in the page with Pyodide)",
+  "scripts": {
+    "build": "python3 tools/build_web.py"
+  },
+  "dependencies": {
+    "pyodide": "314.0.8"
+  }
+}

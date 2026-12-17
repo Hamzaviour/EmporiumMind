@@ -38,6 +38,20 @@ GEMINI_MODEL=gemini-2.5-flash
 
 The HUD then shows "Gemini ready", and visits and the Lab use it. If a Gemini call fails, that call falls back to the offline model and the Prompts tab marks it.
 
+### Browser version (no server)
+
+`tools/build_web.py` builds a static copy of the game into `site/` in which the Python agents run inside the browser with Pyodide. It uses the offline model only, so no API key goes into the page, and episodic memory is kept in the browser's local storage.
+
+```
+npm install                      (downloads Pyodide into node_modules/)
+python tools/build_web.py        (writes site/)
+python -m http.server -d site 8000
+```
+
+Then open http://localhost:8000. The first load takes a few seconds while Python starts. `--cdn` builds a smaller copy that loads three.js, Chart.js and Pyodide from jsDelivr instead.
+
+To put it online, import this repository in Vercel: `vercel.json` already sets the build command and the `site` output folder.
+
 ## How to play
 
 | Key | Action |
@@ -67,6 +81,7 @@ When a visit ends you get a summary that compares it with the previous visit. St
 ```
 backend/
   main.py              FastAPI server, REST endpoints and the /ws WebSocket
+  api.py               Request handlers shared by the server and the browser version
   orchestrator.py      The mission: the observe, communicate, adapt, act loop and its stopping conditions
   agents/
     agents.py          The nine agent types
@@ -85,6 +100,8 @@ frontend/
   js/people.js         Character loading and rigging
   js/main.js           Connects the game to the agents
   assets/              Character models and shop logos
+web/                   Browser version: the Pyodide bridge and the fetch/WebSocket shim
+tools/build_web.py     Builds the browser version into site/
 memory_store/          Episodic memory (episodes.json), kept between visits
 results/               Evaluation output: tables, charts, raw runs
 ```
