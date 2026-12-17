@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.log
+.claude-flow/
+.swarm/
+node_modules/
+site/

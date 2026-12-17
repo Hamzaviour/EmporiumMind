@@ -18,8 +18,6 @@ import time
 from collections import Counter, deque
 from pathlib import Path
 
-import numpy as np
-
 STORE_DIR = Path(__file__).resolve().parents[2] / "memory_store"
 
 
@@ -28,32 +26,28 @@ def _tok(text: str):
 
 
 class TfidfIndex:
+    """Tiny TF-IDF index in plain Python (sparse dict vectors), so it also runs in the browser build."""
+
     def __init__(self, docs: list[str]):
         self.docs = docs
         toks = [_tok(d) for d in docs]
-        vocab = sorted({t for ts in toks for t in ts})
-        self.vocab = {t: i for i, t in enumerate(vocab)}
         df = Counter(t for ts in toks for t in set(ts))
         n = max(1, len(docs))
-        self.idf = np.array([math.log((1 + n) / (1 + df[t])) + 1 for t in vocab]) if vocab else np.zeros(0)
-        self.mat = np.vstack([self._vec(ts) for ts in toks]) if docs else np.zeros((0, len(vocab)))
+        self.idf = {t: math.log((1 + n) / (1 + c)) + 1 for t, c in df.items()}
+        self.mat = [self._vec(ts) for ts in toks]
 
     def _vec(self, toks):
-        v = np.zeros(len(self.vocab))
-        for t, c in Counter(toks).items():
-            if t in self.vocab:
-                v[self.vocab[t]] = c
-        v = v * self.idf
-        nrm = np.linalg.norm(v)
-        return v / nrm if nrm else v
+        v = {t: c * self.idf[t] for t, c in Counter(toks).items() if t in self.idf}
+        nrm = math.sqrt(sum(x * x for x in v.values()))
+        return {t: x / nrm for t, x in v.items()} if nrm else v
 
     def search(self, query: str, k: int = 5):
         if not self.docs:
             return []
         q = self._vec(_tok(query))
-        sims = self.mat @ q
-        idx = np.argsort(-sims)[:k]
-        return [(int(i), float(sims[i])) for i in idx if sims[i] > 0]
+        sims = [sum(w * d.get(t, 0.0) for t, w in q.items()) for d in self.mat]
+        idx = sorted(range(len(sims)), key=lambda i: (-sims[i], i))[:k]
+        return [(i, float(sims[i])) for i in idx if sims[i] > 0]
 
 
 class ShortTermMemory:
@@ -101,9 +95,15 @@ class EpisodicMemory:
             return {"episodes": 0, "lessons": [], "preferences": {}, "incidents": []}
         lessons = [(e["id"], l) for e in self.episodes for l in e.get("lessons", [])]
         idx = TfidfIndex([l["text"] for _, l in lessons])
-        hits = idx.search(query, k=k) if lessons else []
-        top = [lessons[i][1] | {"episode": lessons[i][0], "relevance": round(s, 2)} for i, s in hits]
-        seen = {l["text"] for l in top}
+        hits = idx.search(query, k=len(lessons)) if lessons else []
+        top, seen = [], set()
+        for i, s in hits:                          # most relevant first, skipping lessons repeated across visits
+            if lessons[i][1]["text"] in seen:
+                continue
+            top.append(lessons[i][1] | {"episode": lessons[i][0], "relevance": round(s, 2)})
+            seen.add(lessons[i][1]["text"])
+            if len(top) >= k:
+                break
         for _, l in lessons:                       # always include rule-type lessons (they are actionable)
             if l.get("rule") and l["text"] not in seen:
                 top.append(l | {"relevance": 0.0})

@@ -218,12 +218,13 @@ export class MallGame {
       glass: new THREE.MeshPhysicalMaterial({ color: "#cfe9ff", transparent: true, opacity: 0.18, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false }),
       steel: new THREE.MeshStandardMaterial({ color: "#c7ccd6", metalness: 0.8, roughness: 0.25 }),
       rail: new THREE.MeshStandardMaterial({ color: "#1d1d22", roughness: 0.5 }),
-      wall: new THREE.MeshStandardMaterial({ color: "#2b2d52", roughness: 0.85 }),
+      wall: new THREE.MeshStandardMaterial({ color: "#d9ccb4", roughness: 0.85 }),
       hoarding: new THREE.MeshStandardMaterial({ color: "#d8cfbf", roughness: 0.8 }),
       lamp: new THREE.MeshBasicMaterial({ color: "#fff6dd" }),
     };
     for (const fl of mall.floors) this.buildFloor(fl);
     this.buildRoofAndShell();
+    this.buildExterior();
     mall.shops.forEach((s) => this.buildShop(s));
     this.buildEmptyUnits(mall);
     this.buildEscalators();
@@ -231,6 +232,7 @@ export class MallGame {
     this.buildFountain();
     this.buildDesk();
     this.buildBazaar();
+    this.buildInteriorProps();
     this.buildMarker();
     await this.buildPeople();
     this.buildCrowd();
@@ -326,7 +328,11 @@ export class MallGame {
     // outer shell walls (south wall hides in overview so you can look in)
     this.walls = [];
     const wallH = y + 3;
-    const mk = (w, d, x, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, d), this.mats.wall); m.position.set(x, wallH / 2 - 0.4, z); this.scene.add(m); this.walls.push(m); return m; };
+    const mk = (w, d, x, z) => {
+      const len = Math.max(w, d), face = this.facadeMat(len, wallH);
+      const mats = w > d ? [this.mats.wall, this.mats.wall, this.mats.wall, this.mats.wall, face, face] : [face, face, this.mats.wall, this.mats.wall, this.mats.wall, this.mats.wall];
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, d), mats); m.position.set(x, wallH / 2 - 0.4, z); this.scene.add(m); this.walls.push(m); return m;
+    };
     mk(FOOT.x * 2, 1, 0, FOOT.z + 0.5);
     this.southWall = mk(FOOT.x * 2, 1, 0, -FOOT.z - 0.5);
     mk(1, FOOT.z * 2, -FOOT.x - 0.5, 0);
@@ -338,8 +344,190 @@ export class MallGame {
     sign.rotation.y = Math.PI / 2; sign.position.set(FOOT.x + 1.2, y - 2, 0); this.scene.add(sign);
     const inside = new THREE.Mesh(new THREE.PlaneGeometry(30, 3.2), new THREE.MeshBasicMaterial({ map: this.textTex("Welcome to Emporium Mall, Johar Town", "#1d1f4d", "#f6e7c1", 1024, 110) }));
     inside.rotation.y = -Math.PI / 2; inside.position.set(FOOT.x - 0.1, 6.4, 0); this.scene.add(inside);
-    const plaza = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ color: "#1b1d3e", roughness: 1 }));
-    plaza.rotation.x = -Math.PI / 2; plaza.position.y = -0.05; this.scene.add(plaza);
+  }
+
+  // ------------------------------------------------------------------ look of the real building
+  facadeMat(len, h) {
+    // Cream stone cladding with dark glazing bands at each floor and slim vertical fins,
+    // the way the Johar Town building reads from Abdul Haque Road at night.
+    if (!this._facadeTex) {
+      this._facadeTex = this.canvasTex(512, 256, (x, w, hh) => {
+        x.fillStyle = "#d9ccb4"; x.fillRect(0, 0, w, hh);
+        for (let i = 0; i < 90; i++) { x.fillStyle = `rgba(120,100,70,${rand(0.02, 0.07)})`; x.fillRect(rand(0, w), rand(0, hh), rand(20, 90), rand(4, 14)); }
+        x.strokeStyle = "rgba(110,95,70,.35)"; x.lineWidth = 2;
+        for (let gx = 0; gx <= w; gx += 64) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, hh); x.stroke(); }
+        x.beginPath(); x.moveTo(0, 60); x.lineTo(w, 60); x.stroke();
+        // glazing band with a few lit panes
+        x.fillStyle = "#1b2233"; x.fillRect(0, 120, w, 92);
+        for (let gx = 0; gx < w; gx += 32) {
+          const lit = Math.random() < 0.45;
+          x.fillStyle = lit ? `rgba(255,${rand(190, 225) | 0},140,${rand(0.55, 0.9)})` : "rgba(70,95,130,.55)";
+          x.fillRect(gx + 3, 126, 26, 80);
+        }
+        x.fillStyle = "#8d8577"; for (let gx = 0; gx < w; gx += 128) x.fillRect(gx, 116, 8, 100);
+        x.fillStyle = "#b9ab92"; x.fillRect(0, 212, w, 8);
+      });
+      this._facadeTex.wrapS = this._facadeTex.wrapT = THREE.RepeatWrapping;
+    }
+    const t = this._facadeTex.clone(); t.needsUpdate = true;
+    t.repeat.set(len / 16, h / FH);
+    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.75, emissive: "#ffffff", emissiveMap: t, emissiveIntensity: 0.18 });
+  }
+
+  buildExterior() {
+    const y = this.roofY, out = new THREE.Group();
+    // paving, lawns and Abdul Haque Road in front of the east entrance
+    const pave = this.canvasTex(256, 256, (x, w, h) => {
+      x.fillStyle = "#8f8778"; x.fillRect(0, 0, w, h);
+      x.strokeStyle = "rgba(60,55,45,.45)"; x.lineWidth = 2;
+      for (let i = 0; i <= w; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(w, i); x.stroke(); }
+    }, 1);
+    pave.repeat.set(60, 60);
+    const plaza = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), new THREE.MeshStandardMaterial({ map: pave, roughness: 0.95 }));
+    plaza.rotation.x = -Math.PI / 2; plaza.position.y = -0.06; out.add(plaza);
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(26, 800), new THREE.MeshStandardMaterial({ map: this.canvasTex(64, 256, (x, w, h) => {
+      x.fillStyle = "#2a2a2e"; x.fillRect(0, 0, w, h); x.fillStyle = "#e8e2cf"; x.fillRect(w / 2 - 1, 0, 2, h * 0.5);
+      x.fillStyle = "#d2a23a"; x.fillRect(2, 0, 2, h); x.fillRect(w - 4, 0, 2, h);
+    }, 1), roughness: 0.9 }));
+    road.material.map.repeat.set(1, 30);
+    road.rotation.x = -Math.PI / 2; road.position.set(FOOT.x + 60, -0.03, 0); out.add(road);
+    for (const sz of [-1, 1]) {
+      const lawn = new THREE.Mesh(new THREE.PlaneGeometry(30, 70), new THREE.MeshStandardMaterial({ color: "#3d5a2c", roughness: 1 }));
+      lawn.rotation.x = -Math.PI / 2; lawn.position.set(FOOT.x + 26, -0.02, sz * 52); out.add(lawn);
+    }
+    // crystal entrance pavilion: a faceted glass prism pushed out of the east facade
+    const crystal = new THREE.Shape();
+    crystal.moveTo(0, -16); crystal.lineTo(9, -11); crystal.lineTo(13, 0); crystal.lineTo(9, 11); crystal.lineTo(0, 16); crystal.lineTo(0, -16);
+    const cg = new THREE.ExtrudeGeometry(crystal, { depth: 2 * FH + 4, bevelEnabled: false });
+    const pos = cg.attributes.position;   // lean the top back so the prism reads as a cut crystal
+    for (let i = 0; i < pos.count; i++) { const d = pos.getZ(i); if (d > 1) pos.setX(i, pos.getX(i) * 0.55); }
+    cg.computeVertexNormals();
+    const cMat = new THREE.MeshPhysicalMaterial({ color: "#9fc7e8", emissive: "#ffcf86", emissiveIntensity: 0.35, transparent: true, opacity: 0.55, roughness: 0.05, metalness: 0.2, side: THREE.DoubleSide, depthWrite: false });
+    const cm = new THREE.Mesh(cg, cMat);
+    cm.rotation.x = -Math.PI / 2; cm.position.set(FOOT.x + 1, -0.4, 0); out.add(cm);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(cg, 20), new THREE.LineBasicMaterial({ color: "#f4e3bf" }));
+    edges.rotation.copy(cm.rotation); edges.position.copy(cm.position); out.add(edges);
+    // smaller crystals on the north and south corners
+    for (const [cx, cz, ry] of [[-FOOT.x + 18, FOOT.z + 1, 0], [FOOT.x - 22, -FOOT.z - 1, Math.PI]]) {
+      const sh = new THREE.Shape(); sh.moveTo(-10, 0); sh.lineTo(-6, 6); sh.lineTo(6, 7); sh.lineTo(10, 0); sh.lineTo(-10, 0);
+      const g2 = new THREE.ExtrudeGeometry(sh, { depth: y + 6, bevelEnabled: false });
+      const p2 = g2.attributes.position;
+      for (let i = 0; i < p2.count; i++) if (p2.getZ(i) > 1) p2.setY(i, p2.getY(i) * 0.3);
+      g2.computeVertexNormals();
+      const m2 = new THREE.Mesh(g2, cMat); m2.rotation.set(-Math.PI / 2, 0, ry); m2.position.set(cx, -0.4, cz);
+      const e2 = new THREE.LineSegments(new THREE.EdgesGeometry(g2, 20), edges.material); e2.rotation.copy(m2.rotation); e2.position.copy(m2.position);
+      const cr = new THREE.Group(); cr.add(m2, e2); out.add(cr);
+      if (ry) this.southCrystal = cr;
+    }
+    // canopy over the drop-off and the big lit name on the parapet
+    const canopy = new THREE.Mesh(new THREE.BoxGeometry(14, 0.6, 40), new THREE.MeshStandardMaterial({ color: "#3a3c44", metalness: 0.4, roughness: 0.5 }));
+    canopy.position.set(FOOT.x + 12, 6.2, 0); out.add(canopy);
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(14.2, 0.15, 40.2), this.mats.lamp); strip.position.set(FOOT.x + 12, 5.85, 0); out.add(strip);
+    for (const z of [-18, 18]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 6.2), this.mats.steel); c.position.set(FOOT.x + 18, 3.1, z); out.add(c); }
+    const letters = new THREE.Mesh(new THREE.PlaneGeometry(56, 8), new THREE.MeshBasicMaterial({ map: this.textTex("EMPORIUM", "rgba(0,0,0,0)", "#fff4dc", 1024, 150), transparent: true, side: THREE.DoubleSide }));
+    letters.rotation.y = Math.PI / 2; letters.position.set(FOOT.x + 1.3, y - 3, -28); out.add(letters);
+    const mallTag = new THREE.Mesh(new THREE.PlaneGeometry(22, 2.4), new THREE.MeshBasicMaterial({ map: this.textTex("MALL", "rgba(0,0,0,0)", "#f0b54a", 512, 80), transparent: true, side: THREE.DoubleSide }));
+    mallTag.rotation.y = Math.PI / 2; mallTag.position.set(FOOT.x + 1.3, y - 8.5, -28); out.add(mallTag);
+    // anchor and cinema names on the long north facade
+    const north = [["Carrefour", "#1e4fa3", "#ffffff", -60], ["Universal Cinemas", "#111", "#f5c542", 0], ["Food Court", "#7a1f1f", "#ffe7b0", 55]];
+    for (const [txt, bg, fg, x] of north) {
+      const sgn = new THREE.Mesh(new THREE.PlaneGeometry(30, 4.2), new THREE.MeshBasicMaterial({ map: this.textTex(txt, bg, fg, 768, 108), side: THREE.DoubleSide }));
+      sgn.position.set(x, y - 4, FOOT.z + 1.2); out.add(sgn);
+    }
+    // hotel tower rising above the north-east corner (the building also holds a 200-room hotel)
+    const tower = new THREE.Mesh(new THREE.BoxGeometry(34, 56, 24), [0, 1, 2, 3, 4, 5].map((i) => i === 2 || i === 3 ? new THREE.MeshStandardMaterial({ color: "#3a3c44" }) : this.facadeMat(i < 2 ? 24 : 34, 56)));
+    tower.position.set(FOOT.x - 22, y + 28, FOOT.z - 14); out.add(tower);
+    const crown = new THREE.Mesh(new THREE.BoxGeometry(36, 1.2, 26), this.mats.lamp); crown.position.set(FOOT.x - 22, y + 56.4, FOOT.z - 14); out.add(crown);
+    this.hotel = tower;
+    // street lamps, trees and parked cars (instanced so they stay cheap)
+    const lampPos = [], treePos = [], carPos = [];
+    for (let z = -150; z <= 150; z += 25) { lampPos.push([FOOT.x + 45, z], [FOOT.x + 75, z]); }
+    for (let x = -FOOT.x; x <= FOOT.x; x += 20) lampPos.push([x, FOOT.z + 14], [x, -FOOT.z - 14]);
+    for (let z = -80; z <= 80; z += 12) if (Math.abs(z) > 24) treePos.push([FOOT.x + 20, z], [FOOT.x + 34, z]);
+    for (let x = -FOOT.x + 6; x <= FOOT.x - 6; x += 14) treePos.push([x, FOOT.z + 8], [x, -FOOT.z - 8]);
+    for (let x = -FOOT.x; x < FOOT.x - 30; x += 6) for (const z of [-FOOT.z - 26, -FOOT.z - 36, FOOT.z + 26]) if (Math.random() < 0.7) carPos.push([x, z]);
+    const m = new THREE.Matrix4();
+    const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.15, 0.2, 9), this.mats.steel, lampPos.length);
+    const bulb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.6, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffe2a6" }), lampPos.length);
+    lampPos.forEach(([x, z], i) => { m.makeTranslation(x, 4.5, z); pole.setMatrixAt(i, m); m.makeTranslation(x, 9.1, z); bulb.setMatrixAt(i, m); });
+    const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.4, 3), new THREE.MeshStandardMaterial({ color: "#5a4030" }), treePos.length);
+    const crownT = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.6, 0), new THREE.MeshStandardMaterial({ color: "#2f5a2a", roughness: 1, flatShading: true }), treePos.length);
+    treePos.forEach(([x, z], i) => { m.makeTranslation(x, 1.5, z); trunk.setMatrixAt(i, m); m.makeScale(1, 1.3, 1).setPosition(x, 5, z); crownT.setMatrixAt(i, m); });
+    const carCols = ["#d9d9d9", "#1c1c1c", "#8a1c1c", "#c0c4c8", "#24426b", "#f2f2f2"].map((c) => new THREE.Color(c));
+    const body = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 1.2, 4.4), new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.5 }), carPos.length);
+    const cab = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.8, 2.4), new THREE.MeshStandardMaterial({ color: "#20252d", roughness: 0.1 }), carPos.length);
+    carPos.forEach(([x, z], i) => { m.makeTranslation(x, 0.75, z); body.setMatrixAt(i, m); body.setColorAt(i, pick(carCols)); m.makeTranslation(x, 1.7, z - 0.2); cab.setMatrixAt(i, m); });
+    out.add(pole, bulb, trunk, crownT, body, cab);
+    // night: warm floodlight washing the facade
+    const flood = new THREE.PointLight("#ffd49a", 900, 160, 1.6); flood.position.set(FOOT.x + 40, 12, 0); out.add(flood);
+    this.exterior = out;
+    this.scene.add(out);
+  }
+
+  buildInteriorProps() {
+    // Ground-floor atrium furniture: planters with palms, benches, kiosks and an LED screen,
+    // plus Eid banners hanging from the skylight through all the floors.
+    this.props = [];
+    const g = new THREE.Group();
+    const potM = new THREE.MeshStandardMaterial({ color: "#efe7d6", roughness: 0.5 });
+    const leafM = new THREE.MeshStandardMaterial({ color: "#3f7a35", roughness: 0.9, flatShading: true });
+    const palm = (x, z) => {
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.2, 1.3, 20), potM); pot.position.set(x, 0.65, z);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 4.2, 8), new THREE.MeshStandardMaterial({ color: "#7b5a3a" })); trunk.position.set(x, 3.2, z);
+      g.add(pot, trunk);
+      for (let k = 0; k < 7; k++) {
+        const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.45, 3.2, 4), leafM);
+        const a = (k / 7) * Math.PI * 2;
+        leaf.position.set(x + Math.cos(a) * 1.1, 5.0, z + Math.sin(a) * 1.1);
+        leaf.rotation.set(Math.sin(a) * 1.1, 0, -Math.cos(a) * 1.1);
+        g.add(leaf);
+      }
+      this.props.push({ x, z, r: 2.0 });
+    };
+    for (const x of [-44, -2, 44]) for (const z of [-4.6, 4.6]) if (Math.hypot(x, z) > 5.5) palm(x, z);
+    const benchM = new THREE.MeshStandardMaterial({ color: "#6d4b2f", roughness: 0.6 });
+    for (const x of [-54, -36, 36, 54]) for (const z of [-11.4, 11.4]) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.35, 1.1), benchM); b.position.set(x, 1.0, z);
+      const legs = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.8, 0.8), this.mats.steel); legs.position.set(x, 0.45, z);
+      g.add(b, legs);
+    }
+    const kiosks = [["Chai & Coffee", "#6b3a1e"], ["Phone Covers", "#2a4d8f"], ["Perfumes", "#7a2a6a"], ["Ice Cream", "#d0567a"]];
+    kiosks.forEach(([name, col], i) => {
+      const z = i % 2 ? 4.5 : -4.5;
+      const k = new THREE.Group(); k.position.set(i < 2 ? -52 : 52, 0, z);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 1.3, 8), new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 })); base.position.y = 0.65;
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.3, 0.12, 8), potM); top.position.y = 1.35;
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.4), this.mats.steel); post.position.y = 2.5;
+      const roof = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 2.4, 0.5, 8), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.3 })); roof.position.y = 3.9;
+      const sign = this.label(name, col); sign.position.y = 4.8;
+      k.add(base, top, post, roof, sign); g.add(k);
+      this.props.push({ x: k.position.x, z, r: 2.6 });
+    });
+    // LED screen hung at the west end of the atrium
+    const screenTex = this.canvasTex(1024, 512, (x, w, h) => {
+      const gr = x.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#1a1550"); gr.addColorStop(1, "#7a1f5c");
+      x.fillStyle = gr; x.fillRect(0, 0, w, h);
+      x.fillStyle = "#f0b54a"; x.font = "800 120px Figtree, sans-serif"; x.textAlign = "center"; x.fillText("Eid Mubarak", w / 2, 230);
+      x.fillStyle = "#fff"; x.font = "600 56px Figtree, sans-serif"; x.fillText("Chaand Raat sale, up to 30% off", w / 2, 340);
+      x.font = "500 38px Figtree, sans-serif"; x.fillStyle = "#e9d9ff"; x.fillText("Open till 2 AM tonight", w / 2, 420);
+    });
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(22, 11), new THREE.MeshBasicMaterial({ map: screenTex }));
+    screen.position.set(-47.5, 14, 0); screen.rotation.y = Math.PI / 2;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.6, 11.8, 22.8), new THREE.MeshStandardMaterial({ color: "#111" }));
+    frame.position.set(-47.9, 14, 0);
+    g.add(frame, screen);
+    // vertical banners in the atrium void
+    const bannerCanvas = (txt, bg, fg) => this.canvasTex(128, 512, (x, w, h) => {
+      x.fillStyle = bg; x.fillRect(0, 0, w, h); x.fillStyle = fg; x.font = "800 44px Figtree, sans-serif";
+      x.save(); x.translate(w / 2 + 14, h / 2); x.rotate(-Math.PI / 2); x.textAlign = "center"; x.fillText(txt, 0, 0); x.restore();
+      x.fillStyle = fg; x.beginPath(); x.arc(w / 2, 44, 16, 0, Math.PI * 2); x.fill(); x.fillStyle = bg; x.beginPath(); x.arc(w / 2 + 7, 40, 14, 0, Math.PI * 2); x.fill();
+    });
+    const bannerTex = [bannerCanvas("Eid Mubarak", "#7a1f5c", "#f0b54a"), bannerCanvas("Chaand Raat", "#1d1f4d", "#ffffff")];
+    [-38, -14, 14, 38].forEach((x, i) => {
+      const b = new THREE.Mesh(new THREE.PlaneGeometry(3, 12), new THREE.MeshBasicMaterial({ map: bannerTex[i % 2], side: THREE.DoubleSide }));
+      b.position.set(x, this.roofY - 7, 0); g.add(b);
+    });
+    this.scene.add(g);
   }
 
   roofShape() {
@@ -371,6 +559,16 @@ export class MallGame {
       for (let i = -1; i <= 1; i++) {
         const r = new THREE.Mesh(new THREE.BoxGeometry(frontW * 0.18, 1.6, 2.2), rackM);
         r.position.set(i * frontW * 0.28, 1.4, -depth * 0.45); g.add(r);
+      }
+      if (["fashion", "sportswear", "denim", "kids"].includes(s.category)) {
+        // window display: two mannequins in brand-tinted outfits behind the glass
+        const dress = new THREE.MeshStandardMaterial({ color: new THREE.Color(s.color).lerp(new THREE.Color("#ffffff"), 0.25), roughness: 0.8 });
+        for (const mx of [-frontW * 0.3, frontW * 0.3]) {
+          const body = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.55, 1.9, 12), dress); body.position.set(mx, 1.1, -1.6);
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), this.mats.edge); head.position.set(mx, 2.32, -1.6);
+          const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 16), this.mats.steel); stand.position.set(mx, 0.05, -1.6);
+          g.add(body, head, stand);
+        }
       }
       const glass = new THREE.Mesh(new THREE.PlaneGeometry(frontW - 1, 4.2), new THREE.MeshPhysicalMaterial({ color: "#e8f4ff", transparent: true, opacity: 0.2, roughness: 0.05, depthWrite: false }));
       glass.position.set(0, 2.7, 0.02); g.add(glass);
@@ -486,8 +684,8 @@ export class MallGame {
     desk.position.set(22, 0.6, 0); desk.scale.set(1.8, 1, 1);
     const top = new THREE.Mesh(new THREE.CylinderGeometry(5.2, 5.2, 0.12, 40, 1, false, Math.PI * 0.3, Math.PI * 1.4), new THREE.MeshStandardMaterial({ color: "#f3eee3" }));
     top.position.set(22, 1.25, 0); top.scale.set(1.8, 1, 1);
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(10, 1.6), new THREE.MeshBasicMaterial({ map: this.textTex("Concierge & agent desk", "#1d1f4d", "#f0b54a", 768, 120), side: THREE.DoubleSide }));
-    sign.position.set(22, 5.8, 0); sign.rotation.y = Math.PI / 2;
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.5, 1.05), new THREE.MeshBasicMaterial({ map: this.textTex("Concierge & agent desk", "#1d1f4d", "#f0b54a", 768, 120), side: THREE.DoubleSide }));
+    sign.position.set(22, 4.6, 0); sign.rotation.y = Math.PI / 2;
     this.scene.add(desk, top, sign);
   }
 
@@ -628,6 +826,7 @@ export class MallGame {
     if (f === 0) {
       if (Math.hypot(x + 24, z) < 10.6) return false;                                     // fountain
       if (((x - 22) / 9.8) ** 2 + (z / 5.8) ** 2 < 1) return false;                       // desk
+      if (this.props && this.props.some((p) => Math.hypot(x - p.x, z - p.z) < p.r)) return false;  // planters, kiosks
     } else if ((x / (ATRIUM.rx + 0.6)) ** 2 + (z / (ATRIUM.rz + 0.6)) ** 2 < 1 && !BRIDGES.some((b) => Math.abs(x - b) < 2.4)) return false;
     for (const e of ESC) if (Math.abs(x - e.x) < 3.6 && Math.abs(z) < ESC_Z + 0.4) return false;
     if (f === 3 && this.bazaarStalls) for (const s of this.bazaarStalls) if (Math.abs(x - s.x) < 2.9 && Math.abs(z - s.z) < 1.5) return false;
@@ -711,9 +910,11 @@ export class MallGame {
     this.placeCamera(true);
   }
 
-  moveFamily(waypoints) {
+  cancelAuto() { this.auto = null; }
+
+  moveFamily(waypoints, speed = 9) {
     // autopilot: walk the planned route (used when "Autopilot" is on)
-    if (!waypoints || waypoints.length < 2) return;
+    if (!waypoints || waypoints.length < 1) return;
     const pts = [this.player.root.position.clone()];
     let prev = null;
     for (const w of waypoints) {
@@ -734,7 +935,7 @@ export class MallGame {
       pts.push(v); prev = v;
     }
     this.ride = null;
-    this.auto = this.pathAnim(pts, pts.map(() => 9), () => { this.auto = null; });
+    this.auto = this.pathAnim(pts, pts.map(() => speed), () => { this.auto = null; this.onAutoDone && this.onAutoDone(); });
   }
 
   setObjective(target, interactive) {
@@ -848,6 +1049,7 @@ export class MallGame {
     this.mode = mode;
     const over = mode === "overview";
     this.southWall.visible = !over;
+    if (this.southCrystal) this.southCrystal.visible = !over;
     this.roof.visible = !over;
     this.controls.maxDistance = over ? 320 : 26;
     this.controls.minDistance = over ? 40 : 5;
